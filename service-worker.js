@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "compatibilita-stampi-v2";
+const CACHE_NAME = "compatibilita-stampi-v3";
 
 const FILES_TO_CACHE = [
   "./",
