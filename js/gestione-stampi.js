@@ -60,8 +60,7 @@ async function writeMolds(updatedMolds) {
     method: "PUT",
     headers: {
       ...API_HEADERS,
-      "Content-Type": "application/json",
-      "X-Bin-Versioning": "true"
+      "Content-Type": "application/json"
     },
     body: JSON.stringify(updatedMolds)
   });
