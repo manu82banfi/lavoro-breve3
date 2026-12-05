@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -31,10 +30,16 @@ select {
   font: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .page {
   width: min(1500px, calc(100% - 32px));
   margin: 26px auto 50px;
 }
+
+/* INTESTAZIONE */
 
 .topbar {
   display: flex;
@@ -44,12 +49,11 @@ select {
   margin-bottom: 22px;
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  margin: 0 0 5px;
+.title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 20px;
 }
 
 h1 {
@@ -60,7 +64,7 @@ h1 {
 .subtitle,
 .panel-heading p {
   color: var(--muted);
-  margin: 5px 0 0;
+  margin: 0;
   font-size: 14px;
 }
 
@@ -72,21 +76,6 @@ h1 {
 
 .back-link:hover {
   text-decoration: underline;
-}
-
-/* STATO CONNESSIONE */
-
-.statusbar {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  background: #202a33;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px 15px;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 16px;
 }
 
 /* STRUTTURA PRINCIPALE */
@@ -303,31 +292,10 @@ button:disabled {
   white-space: nowrap;
 }
 
-/* RICERCA IN FONDO */
-
-.search-toolbar {
-  display: flex;
-  align-items: end;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 16px;
-}
-
-.search-wrap {
-  width: 100%;
-  max-width: 440px;
-}
-
-.search-wrap label {
-  margin-bottom: 7px;
-}
-
 /* ARCHIVIO ESPANDIBILE */
 
 .archive-panel {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .archive-panel summary {
@@ -344,8 +312,6 @@ button:disabled {
 .archive-panel summary::-webkit-details-marker {
   display: none;
 }
-
-/* Freccetta */
 
 .archive-panel summary::before {
   content: "▸";
@@ -369,10 +335,24 @@ button:disabled {
   font-weight: 400;
 }
 
+/* RICERCA NELL'ARCHIVIO */
+
+.search-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 20px;
+}
+
+.search-wrap label {
+  margin-bottom: 7px;
+}
+
+/* DESCRIZIONE ARCHIVIO */
+
 .archive-description {
   color: var(--muted);
   font-size: 13px;
-  margin: 12px 0;
+  margin: 16px 0 12px;
 }
 
 /* ELENCO STAMPI */
@@ -423,12 +403,27 @@ button:disabled {
   padding: 20px 8px;
 }
 
+/* STATO JSONBIN IN FONDO */
+
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #202a33;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 16px;
+}
+
 /* PIE' PAGINA */
 
 .footer-note {
   color: #82909d;
   font-size: 12px;
-  margin: 16px 3px;
+  margin: 12px 3px;
 }
 
 /* TABLET */
@@ -450,6 +445,12 @@ button:disabled {
   .topbar {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .panel {

@@ -1,29 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#20252b">
-  <title>Gestione stampi - Lavoro maschera</title>
+  <title>Gestione stampi</title>
   <link rel="stylesheet" href="./css/gestione-stampi.css">
 </head>
 <body>
   <main class="page">
+
+    <!-- INTESTAZIONE -->
     <header class="topbar">
-      <div>
-        <p class="eyebrow">LAVORO MASCHERA</p>
+      <div class="title-row">
         <h1>Gestione stampi</h1>
         <p class="subtitle">Inserisci, modifica e organizza l'archivio online</p>
       </div>
+
       <a class="back-link" href="./index.html">← Verifica compatibilità</a>
     </header>
 
-    <section class="statusbar">
-      <span id="connection-status">Connessione a JSONBin...</span>
-      <span id="mold-count"></span>
-    </section>
-
+    <!-- DATI PRINCIPALI E LISTE -->
     <form id="mold-form" class="layout">
 
       <!-- DATI PRINCIPALI DELLO STAMPO -->
@@ -88,11 +85,12 @@
           </label>
         </div>
 
-        <div class="field compact">
+        <!-- MARTINETTI: VISIBILE SOLO CON OLIO -->
+        <div class="field compact" id="martinetti-container" hidden>
           <label for="martinetti">Martinetti richiesti</label>
           <select id="martinetti">
-            <option value="0">0</option>
-            <option value="1" selected>1</option>
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
             <option value="2">2</option>
           </select>
         </div>
@@ -179,8 +177,14 @@
 
     </form>
 
-    <!-- RICERCA IN FONDO -->
-    <section class="toolbar search-toolbar">
+    <!-- ARCHIVIO ESPANDIBILE, CHIUSO DI DEFAULT -->
+    <details class="panel archive-panel">
+      <summary>
+        <span>Archivio stampi</span>
+        <span class="archive-hint">Apri / chiudi elenco</span>
+      </summary>
+
+      <!-- RICERCA ALL'INTERNO DELL'ARCHIVIO -->
       <div class="search-wrap">
         <label for="search-mold">Cerca stampo</label>
         <input
@@ -189,14 +193,6 @@
           placeholder="Numero stampo..."
         >
       </div>
-    </section>
-
-    <!-- ARCHIVIO CHIUSO DI DEFAULT -->
-    <details class="panel archive-panel">
-      <summary>
-        <span>Archivio stampi</span>
-        <span class="archive-hint">Apri / chiudi elenco</span>
-      </summary>
 
       <p class="archive-description">
         Seleziona uno stampo per modificarlo.
@@ -207,9 +203,16 @@
       </div>
     </details>
 
+    <!-- STATO JSONBIN IN FONDO -->
+    <section class="statusbar">
+      <span id="connection-status">Connessione a JSONBin...</span>
+      <span id="mold-count"></span>
+    </section>
+
     <footer class="footer-note">
       Le modifiche vengono salvate direttamente nel BIN JSONBin collegato alla verifica di compatibilità.
     </footer>
+
   </main>
 
   <script src="./js/config.js"></script>

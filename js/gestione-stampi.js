@@ -1,4 +1,3 @@
-
 const API_URL = `https://api.jsonbin.io/v3/b/${window.APP_CONFIG.BIN_ID}`;
 
 const API_HEADERS = {
@@ -17,6 +16,10 @@ const message = document.getElementById("form-message");
 const saveButton = document.getElementById("save-button");
 const deleteButton = document.getElementById("delete-button");
 const numberInput = document.getElementById("numero");
+
+const oilCheckbox = document.getElementById("olio");
+const martinettiSelect = document.getElementById("martinetti");
+const martinettiContainer = document.getElementById("martinetti-container");
 
 // Normalizza i valori testuali.
 function norm(value) {
@@ -58,6 +61,7 @@ async function readLatestMolds() {
 
   if (!response.ok) {
     const detail = await response.text();
+
     throw new Error(
       `Lettura JSONBin non riuscita (${response.status}): ${detail}`
     );
@@ -79,6 +83,7 @@ async function writeMolds(updatedMolds) {
 
   if (!response.ok) {
     const detail = await response.text();
+
     throw new Error(
       `Salvataggio JSONBin non riuscito (${response.status}): ${detail}`
     );
@@ -102,6 +107,18 @@ function updateCount() {
   countText.textContent = `${molds.length} stampi in archivio`;
 }
 
+// Mostra o nasconde il menu martinetti in base alla selezione Olio.
+function updateMartinettiVisibility() {
+  const oilRequired = oilCheckbox.checked;
+
+  martinettiContainer.hidden = !oilRequired;
+
+  // Senza olio i martinetti non sono richiesti.
+  if (!oilRequired) {
+    martinettiSelect.value = "0";
+  }
+}
+
 // Visualizza l'elenco degli stampi.
 function renderList() {
   const query = norm(searchInput.value);
@@ -121,6 +138,7 @@ function renderList() {
         }
       </p>
     `;
+
     return;
   }
 
@@ -182,8 +200,11 @@ function resetForm() {
   // Robot selezionato automaticamente per i nuovi stampi.
   document.getElementById("robot").checked = true;
 
-  // Valore iniziale dei martinetti.
-  document.getElementById("martinetti").value = "1";
+  // Martinetti a zero come valore iniziale.
+  martinettiSelect.value = "0";
+
+  // Nasconde il menu perché Olio non è selezionato.
+  updateMartinettiVisibility();
 
   document.getElementById("form-title").textContent = "Nuovo stampo";
   document.getElementById("edit-indicator").textContent = "NUOVO";
@@ -213,8 +234,13 @@ function loadIntoForm(mold) {
     document.getElementById(key).checked = mold[key] === true;
   });
 
-  document.getElementById("martinetti").value =
-    String(mold.martinetti ?? 1);
+  // Se lo stampo non richiede olio, i martinetti sono zero.
+  // Se richiede olio, recupera il valore salvato.
+  martinettiSelect.value = oilCheckbox.checked
+    ? String(mold.martinetti ?? 0)
+    : "0";
+
+  updateMartinettiVisibility();
 
   document.getElementById("stampi_gemelli").value =
     (mold.stampi_gemelli || []).join(", ");
@@ -262,13 +288,15 @@ function readForm() {
       document.getElementById("cesoia").checked,
 
     olio:
-      document.getElementById("olio").checked,
+      oilCheckbox.checked,
 
     acqua:
       document.getElementById("acqua").checked,
 
-    martinetti:
-      Number(document.getElementById("martinetti").value),
+    // Se Olio non è selezionato, salva sempre zero.
+    martinetti: oilCheckbox.checked
+      ? Number(martinettiSelect.value)
+      : 0,
 
     presa_fissa:
       document.getElementById("presa_fissa").checked,
@@ -297,6 +325,9 @@ numberInput.addEventListener("input", () => {
     numberInput.setSelectionRange(start, end);
   }
 });
+
+// Quando cambia la selezione Olio, aggiorna il menu martinetti.
+oilCheckbox.addEventListener("change", updateMartinettiVisibility);
 
 // SALVATAGGIO NUOVO STAMPO O MODIFICA.
 form.addEventListener("submit", async event => {
@@ -523,6 +554,9 @@ document.getElementById("import-file").addEventListener("change", async event =>
 
 // CARICAMENTO INIZIALE.
 async function init() {
+  // Imposta subito lo stato iniziale del menu martinetti.
+  resetForm();
+
   try {
     molds = await readLatestMolds();
 
